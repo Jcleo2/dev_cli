@@ -10,7 +10,7 @@ from prompt_toolkit.formatted_text import ANSI
 from prompt_toolkit.history import FileHistory
 from prompt_toolkit.auto_suggest import AutoSuggestFromHistory
 
-from toolbox import json_tool, base64
+from toolbox import json_tool, base64, regex_tool, color_tool
 import ai
 import agent
 
@@ -397,6 +397,21 @@ def show_help():
     )
 
     print(
+        f"  {CYAN}regex <pattern> <text> [-i] [-m] [-s]{RESET}"
+        "       Use Regex Tool"
+    )
+
+    print(
+        f"  {CYAN}base64 encode|decode <text>{RESET}"
+        "       Encode or Decode Base64"
+    )
+
+    print(
+        f"  {CYAN}json <file>{RESET}"
+        "       Pretty-print json files"
+    )
+
+    print(
         f"  {CYAN}agent <task>{RESET}"
         "       Run the coding agent"
     )
@@ -414,6 +429,11 @@ def show_help():
     print(
         f"  {CYAN}model{RESET}"
         "                Show current model"
+    )
+
+    print(
+        f" {CYAN}color{RESET}"
+        "               Use Color Tools"
     )
 
     print(
@@ -782,6 +802,12 @@ def main():
             print()
             status()
 
+        elif command.startswith("regex "):
+            regex_tool.run(command[6:].split())
+
+        elif command == "regex":
+            regex_tool.run([])
+
         elif command == "model":
             show_model()
 
@@ -851,6 +877,12 @@ def main():
                 "Usage: agent <task>"
                 f"{RESET}"
             )
+
+        elif command == "color":
+            color_tool.run([])
+
+        elif command.startswith("color "):
+            color_tool.run(command[6:].split())
 
         elif command.startswith("ask "):
             ask_ai(command[4:])
