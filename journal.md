@@ -63,3 +63,20 @@
   Fixed bugs (there were many) according to reviewer feedback
 
   **Total time spent: 1 Hour**
+
+   ---
+
+
+  NEW TOOLS
+  
+  added a regex tool and a color tool that makes palettes, and can also preload them into a site to see what they would look like
+
+  https://lapse.hackclub.com/timelapse/risMpgdO8axh
+
+  https://lapse.hackclub.com/timelapse/o3B-FQOc4ctD
+
+  specific features can be seen by `color --help`
+
+  BYE HACKERS again!
+
+  **Total time spent: 2 Hour 35 Minutes**
